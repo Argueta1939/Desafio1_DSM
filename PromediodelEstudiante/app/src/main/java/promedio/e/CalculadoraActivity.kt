@@ -26,13 +26,14 @@ class CalculadoraActivity : AppCompatActivity() {
         spinnerOperacion = findViewById(R.id.spinnerOperacion)
         tvResultado = findViewById(R.id.tvResultado)
 
-        val operaciones = arrayOf("Seleccione una operación", "Suma", "Resta", "Multiplicación", "División", "Exponente", "Raíz Cuadrada")
+        // Usar string-array desde arrays.xml
+        val operaciones = resources.getStringArray(R.array.operaciones)
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, operaciones)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerOperacion.adapter = adapter
 
         findViewById<MaterialButton>(R.id.btnCalcular).setOnClickListener {
-            calcular()
+            realizarCalculo()
         }
 
         findViewById<MaterialButton>(R.id.btnVolverCalculadora).setOnClickListener {
@@ -40,31 +41,31 @@ class CalculadoraActivity : AppCompatActivity() {
         }
     }
 
-    private fun calcular() {
+    private fun realizarCalculo() {
         val num1Str = etNumero1.text.toString().trim()
         val num2Str = etNumero2.text.toString().trim()
 
         if (num1Str.isEmpty()) {
-            etNumero1.error = "Ingrese el primer número"
+            etNumero1.error = getString(R.string.error_numero1_vacio)
             return
         }
 
         val num1 = num1Str.toDoubleOrNull()
         if (num1 == null) {
-            etNumero1.error = "Número inválido"
+            etNumero1.error = getString(R.string.error_numero1_invalido)
             return
         }
 
         val posicion = spinnerOperacion.selectedItemPosition
         if (posicion == 0) {
-            Toast.makeText(this, "Seleccione una operación", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.error_seleccion_operacion), Toast.LENGTH_SHORT).show()
             return
         }
 
         // Raíz cuadrada (posición 6) no necesita segundo número
         if (posicion != 6) {
             if (num2Str.isEmpty()) {
-                etNumero2.error = "Ingrese el segundo número"
+                etNumero2.error = getString(R.string.error_numero2_vacio)
                 return
             }
         }
@@ -73,22 +74,23 @@ class CalculadoraActivity : AppCompatActivity() {
 
         // Validar división entre cero
         if (posicion == 4 && num2 == 0.0) {
-            Toast.makeText(this, "Error: División entre cero", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.error_division_cero), Toast.LENGTH_LONG).show()
             return
         }
 
-        val resultado = when (posicion) {
-            1 -> sumar(num1, num2 ?: 0.0)
-            2 -> restar(num1, num2 ?: 0.0)
-            3 -> multiplicar(num1, num2 ?: 0.0)
-            4 -> dividir(num1, num2 ?: 0.0)
-            5 -> exponente(num1, num2 ?: 0.0)
-            6 -> raizCuadrada(num1)
-            else -> 0.0
+        val nombreOperacion = spinnerOperacion.selectedItem.toString()
+        var resultado = 0.0
+
+        when (posicion) {
+            1 -> resultado = sumar(num1, num2 ?: 0.0)
+            2 -> resultado = restar(num1, num2 ?: 0.0)
+            3 -> resultado = multiplicar(num1, num2 ?: 0.0)
+            4 -> resultado = dividir(num1, num2 ?: 0.0)
+            5 -> resultado = exponente(num1, num2 ?: 0.0)
+            6 -> resultado = raizCuadrada(num1)
         }
 
-        val nombreOperacion = spinnerOperacion.selectedItem.toString()
-        tvResultado.text = "Resultado: $nombreOperacion = ${"%.2f".format(resultado)}"
+        tvResultado.text = getString(R.string.resultado_calculadora, nombreOperacion, resultado)
     }
 
     // Funciones separadas para cada operación

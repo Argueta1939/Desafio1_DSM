@@ -3,9 +3,9 @@
 
     <!-- Menú Principal -->
     <string name="menu_titulo">Menú Principal</string>
-    <string name="ejercicio1">Ejercicio 11: Promedio</string>
-    <string name="ejercicio2">Ejercicio 2: Salario</string>
-    <string name="ejercicio3">Ejercicio 3: Calculadora</string>
+    <string name="ejercicio1">📊 Ejercicio 1: Promedio</string>
+    <string name="ejercicio2">💰 Ejercicio 2: Salario</string>
+    <string name="ejercicio3">🧮 Ejercicio 3: Calculadora</string>
 
     <!-- Títulos Promedio -->
     <string name="titulo_promedio">Promedio del Estudiante</string>
@@ -17,11 +17,11 @@
     <string name="nota_5">Nota 5 (0-10)</string>
     <string name="ponderacion">Ponderación %</string>
 
-    <!-- Botones -->
-    <string name="calcular">Calcular Promedio</string>
+    <!-- Botones Promedio -->
+    <string name="calcular_promedio">Calcular Promedio</string>
     <string name="volver">Volver al Menú</string>
 
-    <!-- Mensajes de Error -->
+    <!-- Mensajes de Error Promedio -->
     <string name="error_nombre_vacio">Ingrese el nombre del estudiante</string>
     <string name="error_nota_vacia">Ingrese la nota</string>
     <string name="error_ponderacion_vacia">Ingrese la ponderación</string>
@@ -29,11 +29,11 @@
     <string name="error_ponderacion_invalida">La ponderación debe ser mayor a 0</string>
     <string name="error_validacion_exitosa">Validación exitosa</string>
 
-    <!-- Resultados -->
+    <!-- Resultados Promedio -->
     <string name="resultado_titulo">Resultado del Promedio</string>
     <string name="resultado_promedio">Promedio: %.2f</string>
-    <string name="resultado_aprobado">Estado: Aprobado </string>
-    <string name="resultado_reprobado">Estado: Reprobado </string>
+    <string name="resultado_aprobado">Estado: Aprobado ✅</string>
+    <string name="resultado_reprobado">Estado: Reprobado ❌</string>
     <string name="resultado_detalle">Estudiante: %s\nPromedio: %.2f\nEstado: %s</string>
 
     <!-- Notificación -->
@@ -64,4 +64,25 @@
     <string name="resultado_total_descuentos">Total Descuentos: $%.2f</string>
     <string name="resultado_salario_neto">Salario Neto: $%.2f</string>
 
+    <!-- Títulos Calculadora -->
+    <string name="titulo_calculadora">Calculadora Básica</string>
+    <string name="numero_1">Número 1</string>
+    <string name="numero_2">Número 2</string>
+
+    <!-- Botones Calculadora -->
+    <string name="btn_calcular_calculadora">Calcular</string>
+    <string name="btn_ver_historial">Ver Historial</string>
+    <string name="btn_exportar_historial">Exportar Historial</string>
+    <string name="volver_calculadora">Volver al Menú</string>
+
+    <!-- Mensajes de Error Calculadora -->
+    <string name="error_numero1_vacio">Ingrese el primer número</string>
+    <string name="error_numero1_invalido">Número inválido</string>
+    <string name="error_numero2_vacio">Ingrese el segundo número</string>
+    <string name="error_numero2_invalido">Número inválido</string>
+    <string name="error_seleccion_operacion">Seleccione una operación</string>
+    <string name="error_division_cero">Error: División entre cero</string>
+
+    <!-- Resultado Calculadora -->
+    <string name="resultado_calculadora">Resultado: %s = %.2f</string>
 </resources>

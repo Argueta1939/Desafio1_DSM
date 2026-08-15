@@ -10,7 +10,7 @@
         android:id="@+id/tvTituloCalculadora"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Calculadora Básica"
+        android:text="@string/titulo_calculadora"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
@@ -28,7 +28,7 @@
             android:id="@+id/etNumero1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Número 1"
+            android:hint="@string/numero_1"
             android:inputType="numberDecimal" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -43,7 +43,7 @@
             android:id="@+id/etNumero2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Número 2"
+            android:hint="@string/numero_2"
             android:inputType="numberDecimal" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -52,13 +52,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:entries="@array/operaciones"
         app:layout_constraintTop_toBottomOf="@id/tilNumero2" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCalcular"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Calcular"
+        android:text="@string/btn_calcular_calculadora"
         android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/spinnerOperacion" />
 
@@ -77,7 +78,7 @@
         android:id="@+id/btnVolverCalculadora"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Volver al Menú"
+        android:text="@string/volver_calculadora"
         android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@id/tvResultado" />
 

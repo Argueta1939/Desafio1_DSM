@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="operaciones">
+        <item>Seleccione una operación</item>
+        <item>Suma</item>
+        <item>Resta</item>
+        <item>Multiplicación</item>
+        <item>División</item>
+        <item>Exponente</item>
+        <item>Raíz Cuadrada</item>
+    </string-array>
+</resources>
