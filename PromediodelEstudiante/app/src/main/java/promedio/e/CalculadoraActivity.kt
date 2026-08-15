@@ -1,12 +1,18 @@
 package promedio.e
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import java.io.File
@@ -21,6 +27,10 @@ class CalculadoraActivity : AppCompatActivity() {
     private lateinit var etNumero2: TextInputEditText
     private lateinit var spinnerOperacion: Spinner
     private lateinit var tvResultado: TextView
+
+    companion object {
+        private const val PERMISSION_REQUEST_CODE = 100
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +52,10 @@ class CalculadoraActivity : AppCompatActivity() {
 
         findViewById<MaterialButton>(R.id.btnVerHistorial).setOnClickListener {
             verHistorial()
+        }
+
+        findViewById<MaterialButton>(R.id.btnExportarHistorial).setOnClickListener {
+            exportarHistorial()
         }
 
         findViewById<MaterialButton>(R.id.btnVolverCalculadora).setOnClickListener {
@@ -99,7 +113,6 @@ class CalculadoraActivity : AppCompatActivity() {
         val resultadoStr = "%.2f".format(resultado)
         tvResultado.text = getString(R.string.resultado_calculadora, nombreOperacion, resultado)
 
-        // Guardar en historial
         val operacionTexto = if (posicion != 6) {
             "$nombreOperacion: $num1Str y $num2Str = $resultadoStr"
         } else {
@@ -114,7 +127,6 @@ class CalculadoraActivity : AppCompatActivity() {
             val fecha = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
             val linea = "$fecha - $operacion\n"
 
-            // Guardar en almacenamiento interno
             val file = File(filesDir, "historial_calculadora.txt")
             val fos = FileOutputStream(file, true)
             fos.write(linea.toByteArray())
@@ -147,6 +159,75 @@ class CalculadoraActivity : AppCompatActivity() {
                 .show()
         } catch (e: Exception) {
             Toast.makeText(this, "Error al leer historial: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun exportarHistorial() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            exportarHistorialModerno()
+        } else {
+            exportarHistorialLegacy()
+        }
+    }
+
+    private fun exportarHistorialModerno() {
+        try {
+            val file = File(filesDir, "historial_calculadora.txt")
+            if (!file.exists()) {
+                Toast.makeText(this, "No hay historial para exportar", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val destFile = File(downloadsDir, "historial_calculadora.txt")
+
+            file.copyTo(destFile, overwrite = true)
+            Toast.makeText(this, "Historial exportado a Descargas", Toast.LENGTH_LONG).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error al exportar: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun exportarHistorialLegacy() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                PERMISSION_REQUEST_CODE
+            )
+            return
+        }
+
+        try {
+            val file = File(filesDir, "historial_calculadora.txt")
+            if (!file.exists()) {
+                Toast.makeText(this, "No hay historial para exportar", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val destFile = File(downloadsDir, "historial_calculadora.txt")
+
+            file.copyTo(destFile, overwrite = true)
+            Toast.makeText(this, "Historial exportado a Descargas", Toast.LENGTH_LONG).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error al exportar: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                exportarHistorialLegacy()
+            } else {
+                Toast.makeText(this, "Permiso denegado para exportar", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

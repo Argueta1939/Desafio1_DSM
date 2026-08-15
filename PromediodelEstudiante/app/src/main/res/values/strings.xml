@@ -86,4 +86,5 @@
     <!-- Resultado Calculadora -->
     <string name="resultado_calculadora">Resultado: %s = %.2f</string>
 
+
 </resources>
