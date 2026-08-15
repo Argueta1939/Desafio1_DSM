@@ -1,6 +1,9 @@
 package promedio.e
 
 import android.os.Bundle
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.os.Build
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
@@ -37,12 +40,14 @@ class SalarioActivity : AppCompatActivity() {
         val salarioStr = etSalarioBase.text.toString().trim()
         if (salarioStr.isEmpty()) {
             etSalarioBase.error = getString(R.string.error_salario_vacio)
+            vibrar()
             return
         }
 
         val salarioBase = salarioStr.toDoubleOrNull()
         if (salarioBase == null || salarioBase <= 0) {
             etSalarioBase.error = getString(R.string.error_salario_invalido)
+            vibrar()
             return
         }
 
@@ -76,5 +81,16 @@ class SalarioActivity : AppCompatActivity() {
             salario <= 2038.10 -> (salario - 895.24) * 0.20 + 60.00
             else -> (salario - 2038.10) * 0.30 + 288.57
         }
+    }
+
+    private fun vibrar() {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager
+            vibratorManager.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            getSystemService(VIBRATOR_SERVICE) as Vibrator
+        }
+        vibrator.vibrate(500)
     }
 }

@@ -7,4 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores para Salario -->
+    <color name="salario_bruto">#4CAF50</color>  <!-- Verde -->
+    <color name="salario_neto">#F44336</color>   <!-- Rojo -->
 </resources>
