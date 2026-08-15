@@ -1,18 +1,23 @@
 package promedio.e
 
+import android.os.Build
 import android.os.Bundle
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.os.Build
+import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
+import java.text.DecimalFormat
 
 class SalarioActivity : AppCompatActivity() {
 
     private lateinit var etNombreEmpleado: TextInputEditText
     private lateinit var etSalarioBase: TextInputEditText
+    private lateinit var tvSalarioBase: TextView
+    private lateinit var tvSalarioNeto: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,6 +25,8 @@ class SalarioActivity : AppCompatActivity() {
 
         etNombreEmpleado = findViewById(R.id.etNombreEmpleado)
         etSalarioBase = findViewById(R.id.etSalarioBase)
+        tvSalarioBase = findViewById(R.id.tvSalarioBase)
+        tvSalarioNeto = findViewById(R.id.tvSalarioNeto)
 
         findViewById<MaterialButton>(R.id.btnCalcularSalario).setOnClickListener {
             calcularSalario()
@@ -58,6 +65,15 @@ class SalarioActivity : AppCompatActivity() {
         val totalDescuentos = afp + isss + renta
         val salarioNeto = salarioBase - totalDescuentos
 
+        val df = DecimalFormat("#.##")
+
+        // Mostrar en TextView
+        tvSalarioBase.text = "Salario Base: $${df.format(salarioBase)}"
+        tvSalarioNeto.text = "Salario Neto: $${df.format(salarioNeto)}"
+        tvSalarioBase.visibility = TextView.VISIBLE
+        tvSalarioNeto.visibility = TextView.VISIBLE
+
+        // Mostrar en AlertDialog con detalle
         val mensaje = """
             ${getString(R.string.resultado_nombre, nombre)}
             ${getString(R.string.resultado_salario_base, salarioBase)}
@@ -71,7 +87,11 @@ class SalarioActivity : AppCompatActivity() {
             ${getString(R.string.resultado_salario_neto, salarioNeto)}
         """.trimIndent()
 
-        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.resultado_salario_titulo)
+            .setMessage(mensaje)
+            .setPositiveButton("Aceptar", null)
+            .show()
     }
 
     private fun calcularRenta(salario: Double): Double {
