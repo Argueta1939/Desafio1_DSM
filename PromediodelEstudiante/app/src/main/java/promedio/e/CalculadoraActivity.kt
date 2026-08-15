@@ -5,6 +5,7 @@ import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
@@ -25,7 +26,6 @@ class CalculadoraActivity : AppCompatActivity() {
         spinnerOperacion = findViewById(R.id.spinnerOperacion)
         tvResultado = findViewById(R.id.tvResultado)
 
-        // Configurar Spinner con opciones
         val operaciones = arrayOf("Seleccione una operación", "Suma", "Resta", "Multiplicación", "División", "Exponente", "Raíz Cuadrada")
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, operaciones)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -61,7 +61,8 @@ class CalculadoraActivity : AppCompatActivity() {
             return
         }
 
-        if (posicion != 5) { // Raíz cuadrada no necesita segundo número
+        // Raíz cuadrada (posición 6) no necesita segundo número
+        if (posicion != 6) {
             if (num2Str.isEmpty()) {
                 etNumero2.error = "Ingrese el segundo número"
                 return
@@ -69,29 +70,32 @@ class CalculadoraActivity : AppCompatActivity() {
         }
 
         val num2 = if (num2Str.isNotEmpty()) num2Str.toDoubleOrNull() else null
-        if (num2 == null && posicion != 5) {
-            etNumero2.error = "Número inválido"
+
+        // Validar división entre cero
+        if (posicion == 4 && num2 == 0.0) {
+            Toast.makeText(this, "Error: División entre cero", Toast.LENGTH_LONG).show()
             return
         }
 
-        // Operaciones
         val resultado = when (posicion) {
-            1 -> num1 + (num2 ?: 0.0)
-            2 -> num1 - (num2 ?: 0.0)
-            3 -> num1 * (num2 ?: 0.0)
-            4 -> {
-                if (num2 == 0.0) {
-                    Toast.makeText(this, "Error: División entre cero", Toast.LENGTH_SHORT).show()
-                    return
-                }
-                num1 / num2
-            }
-            5 -> Math.pow(num1, num2 ?: 0.0)
-            6 -> Math.sqrt(num1)
+            1 -> sumar(num1, num2 ?: 0.0)
+            2 -> restar(num1, num2 ?: 0.0)
+            3 -> multiplicar(num1, num2 ?: 0.0)
+            4 -> dividir(num1, num2 ?: 0.0)
+            5 -> exponente(num1, num2 ?: 0.0)
+            6 -> raizCuadrada(num1)
             else -> 0.0
         }
 
         val nombreOperacion = spinnerOperacion.selectedItem.toString()
         tvResultado.text = "Resultado: $nombreOperacion = ${"%.2f".format(resultado)}"
     }
+
+    // Funciones separadas para cada operación
+    private fun sumar(a: Double, b: Double): Double = a + b
+    private fun restar(a: Double, b: Double): Double = a - b
+    private fun multiplicar(a: Double, b: Double): Double = a * b
+    private fun dividir(a: Double, b: Double): Double = a / b
+    private fun exponente(a: Double, b: Double): Double = Math.pow(a, b)
+    private fun raizCuadrada(a: Double): Double = Math.sqrt(a)
 }
