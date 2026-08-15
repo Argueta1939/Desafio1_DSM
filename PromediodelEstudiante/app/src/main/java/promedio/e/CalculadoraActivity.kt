@@ -9,6 +9,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
+import java.io.File
+import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class CalculadoraActivity : AppCompatActivity() {
 
@@ -26,14 +31,17 @@ class CalculadoraActivity : AppCompatActivity() {
         spinnerOperacion = findViewById(R.id.spinnerOperacion)
         tvResultado = findViewById(R.id.tvResultado)
 
-        // Usar string-array desde arrays.xml
         val operaciones = resources.getStringArray(R.array.operaciones)
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, operaciones)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerOperacion.adapter = adapter
 
-        findViewById<MaterialButton>(R.id.btnCalcular).setOnClickListener {
+        findViewById<MaterialButton>(R.id.btnCalcularCalculadora).setOnClickListener {
             realizarCalculo()
+        }
+
+        findViewById<MaterialButton>(R.id.btnVerHistorial).setOnClickListener {
+            verHistorial()
         }
 
         findViewById<MaterialButton>(R.id.btnVolverCalculadora).setOnClickListener {
@@ -62,7 +70,6 @@ class CalculadoraActivity : AppCompatActivity() {
             return
         }
 
-        // Raíz cuadrada (posición 6) no necesita segundo número
         if (posicion != 6) {
             if (num2Str.isEmpty()) {
                 etNumero2.error = getString(R.string.error_numero2_vacio)
@@ -72,7 +79,6 @@ class CalculadoraActivity : AppCompatActivity() {
 
         val num2 = if (num2Str.isNotEmpty()) num2Str.toDoubleOrNull() else null
 
-        // Validar división entre cero
         if (posicion == 4 && num2 == 0.0) {
             Toast.makeText(this, getString(R.string.error_division_cero), Toast.LENGTH_LONG).show()
             return
@@ -90,10 +96,60 @@ class CalculadoraActivity : AppCompatActivity() {
             6 -> resultado = raizCuadrada(num1)
         }
 
+        val resultadoStr = "%.2f".format(resultado)
         tvResultado.text = getString(R.string.resultado_calculadora, nombreOperacion, resultado)
+
+        // Guardar en historial
+        val operacionTexto = if (posicion != 6) {
+            "$nombreOperacion: $num1Str y $num2Str = $resultadoStr"
+        } else {
+            "$nombreOperacion: $num1Str = $resultadoStr"
+        }
+
+        guardarHistorial(operacionTexto)
     }
 
-    // Funciones separadas para cada operación
+    private fun guardarHistorial(operacion: String) {
+        try {
+            val fecha = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+            val linea = "$fecha - $operacion\n"
+
+            // Guardar en almacenamiento interno
+            val file = File(filesDir, "historial_calculadora.txt")
+            val fos = FileOutputStream(file, true)
+            fos.write(linea.toByteArray())
+            fos.close()
+
+            Toast.makeText(this, "Operación guardada en historial", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error al guardar historial: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun verHistorial() {
+        try {
+            val file = File(filesDir, "historial_calculadora.txt")
+            if (!file.exists()) {
+                Toast.makeText(this, "No hay historial disponible", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            val contenido = file.readText()
+            if (contenido.isEmpty()) {
+                Toast.makeText(this, "No hay operaciones registradas", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            AlertDialog.Builder(this)
+                .setTitle("Historial de Operaciones")
+                .setMessage(contenido)
+                .setPositiveButton("Cerrar", null)
+                .show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error al leer historial: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun sumar(a: Double, b: Double): Double = a + b
     private fun restar(a: Double, b: Double): Double = a - b
     private fun multiplicar(a: Double, b: Double): Double = a * b
