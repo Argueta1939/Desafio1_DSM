@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:allowBackup="true"
@@ -26,6 +27,10 @@
 
         <activity
             android:name=".PromedioActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SalarioActivity"
             android:exported="false" />
 
     </application>

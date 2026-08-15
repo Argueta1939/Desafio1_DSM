@@ -17,7 +17,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<MaterialButton>(R.id.btnEjercicio2).setOnClickListener {
-            // TODO: Conectar con SalarioActivity
+            val intent = Intent(this, SalarioActivity::class.java)
+            startActivity(intent)
         }
 
         findViewById<MaterialButton>(R.id.btnEjercicio3).setOnClickListener {
