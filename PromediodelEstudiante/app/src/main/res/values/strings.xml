@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Promedio del Estudiante</string>
+    <string name="menu_titulo">Menú Principal</string>
+    <string name="ejercicio1">Ejercicio 1: Promedio</string>
+    <string name="ejercicio2">Ejercicio 2: Salario</string>
+    <string name="ejercicio3">Ejercicio 3: Calculadora</string>
+</resources>
