@@ -39,4 +39,29 @@
     <!-- Notificación -->
     <string name="notificacion_titulo">Resultado de Promedio</string>
     <string name="notificacion_mensaje">%s - Promedio: %.2f (%s)</string>
+
+    <!-- Títulos Salario -->
+    <string name="titulo_salario">Cálculo de Salario</string>
+    <string name="nombre_empleado">Nombre del Empleado</string>
+    <string name="salario_base">Salario Base ($)</string>
+
+    <!-- Botones Salario -->
+    <string name="calcular_salario">Calcular Salario</string>
+    <string name="volver_salario">Volver al Menú</string>
+
+    <!-- Mensajes de Error Salario -->
+    <string name="error_nombre_empleado_vacio">Ingrese el nombre del empleado</string>
+    <string name="error_salario_vacio">Ingrese el salario base</string>
+    <string name="error_salario_invalido">El salario debe ser positivo</string>
+
+    <!-- Resultados Salario -->
+    <string name="resultado_salario_titulo">Resultado del Salario</string>
+    <string name="resultado_nombre">Nombre: %s</string>
+    <string name="resultado_salario_base">Salario Base: $%.2f</string>
+    <string name="resultado_afp">AFP (7.25%%): $%.2f</string>
+    <string name="resultado_isss">ISSS (3%%): $%.2f</string>
+    <string name="resultado_renta">Renta: $%.2f</string>
+    <string name="resultado_total_descuentos">Total Descuentos: $%.2f</string>
+    <string name="resultado_salario_neto">Salario Neto: $%.2f</string>
+
 </resources>

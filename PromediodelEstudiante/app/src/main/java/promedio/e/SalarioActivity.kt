@@ -30,49 +30,46 @@ class SalarioActivity : AppCompatActivity() {
     private fun calcularSalario() {
         val nombre = etNombreEmpleado.text.toString().trim()
         if (nombre.isEmpty()) {
-            etNombreEmpleado.error = "Ingrese el nombre del empleado"
+            etNombreEmpleado.error = getString(R.string.error_nombre_empleado_vacio)
             return
         }
 
         val salarioStr = etSalarioBase.text.toString().trim()
         if (salarioStr.isEmpty()) {
-            etSalarioBase.error = "Ingrese el salario base"
+            etSalarioBase.error = getString(R.string.error_salario_vacio)
             return
         }
 
         val salarioBase = salarioStr.toDoubleOrNull()
         if (salarioBase == null || salarioBase <= 0) {
-            etSalarioBase.error = "El salario debe ser positivo"
+            etSalarioBase.error = getString(R.string.error_salario_invalido)
             return
         }
 
-        // Calcular descuentos
-        val afp = salarioBase * 0.0725  // 7.25%
-        val isss = salarioBase * 0.03   // 3%
+        val afp = salarioBase * 0.0725
+        val isss = salarioBase * 0.03
         val renta = calcularRenta(salarioBase)
 
         val totalDescuentos = afp + isss + renta
         val salarioNeto = salarioBase - totalDescuentos
 
-        // Mostrar resultados
         val mensaje = """
-            Nombre: $nombre
-            Salario Base: $${"%.2f".format(salarioBase)}
+            ${getString(R.string.resultado_nombre, nombre)}
+            ${getString(R.string.resultado_salario_base, salarioBase)}
             
             DESCUENTOS:
-            AFP (7.25%): $${"%.2f".format(afp)}
-            ISSS (3%): $${"%.2f".format(isss)}
-            Renta: $${"%.2f".format(renta)}
+            ${getString(R.string.resultado_afp, afp)}
+            ${getString(R.string.resultado_isss, isss)}
+            ${getString(R.string.resultado_renta, renta)}
             
-            Total Descuentos: $${"%.2f".format(totalDescuentos)}
-            Salario Neto: $${"%.2f".format(salarioNeto)}
+            ${getString(R.string.resultado_total_descuentos, totalDescuentos)}
+            ${getString(R.string.resultado_salario_neto, salarioNeto)}
         """.trimIndent()
 
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
 
     private fun calcularRenta(salario: Double): Double {
-        // Función temporal - se mejorará en el Commit 3
         return when {
             salario <= 472.00 -> 0.0
             salario <= 895.24 -> (salario - 472.00) * 0.10 + 17.67
