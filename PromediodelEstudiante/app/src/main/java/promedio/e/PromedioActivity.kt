@@ -15,11 +15,9 @@ class PromedioActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_promedio)
 
-        // Inicializar vistas
         etNombre = findViewById(R.id.etNombre)
         etNota1 = findViewById(R.id.etNota1)
 
-        // Configurar botones
         findViewById<MaterialButton>(R.id.btnCalcular).setOnClickListener {
             calcularPromedio()
         }
@@ -30,27 +28,24 @@ class PromedioActivity : AppCompatActivity() {
     }
 
     private fun calcularPromedio() {
-        // Validar nombre
         val nombre = etNombre.text.toString().trim()
         if (nombre.isEmpty()) {
-            etNombre.error = "Ingrese el nombre del estudiante"
+            etNombre.error = getString(R.string.error_nombre_vacio)
             return
         }
 
-        // Validar nota 1
         val nota1Str = etNota1.text.toString().trim()
         if (nota1Str.isEmpty()) {
-            etNota1.error = "Ingrese la nota"
+            etNota1.error = getString(R.string.error_nota_vacia)
             return
         }
 
         val nota1 = nota1Str.toDoubleOrNull()
         if (nota1 == null || nota1 < 0.0 || nota1 > 10.0) {
-            etNota1.error = "La nota debe estar entre 0 y 10"
+            etNota1.error = getString(R.string.error_nota_invalida)
             return
         }
 
-        // Mostrar mensaje temporal
-        Toast.makeText(this, "Validación exitosa", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.error_validacion_exitosa), Toast.LENGTH_SHORT).show()
     }
 }

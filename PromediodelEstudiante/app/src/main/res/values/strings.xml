@@ -1,7 +1,42 @@
 <resources>
     <string name="app_name">Promedio del Estudiante</string>
+
+    <!-- Menú Principal -->
     <string name="menu_titulo">Menú Principal</string>
     <string name="ejercicio1">Ejercicio 1: Promedio</string>
     <string name="ejercicio2">Ejercicio 2: Salario</string>
     <string name="ejercicio3">Ejercicio 3: Calculadora</string>
+
+    <!-- Títulos Promedio -->
+    <string name="titulo_promedio">Promedio del Estudiante</string>
+    <string name="nombre_estudiante">Nombre del Estudiante</string>
+    <string name="nota_1">Nota 1 (0-10)</string>
+    <string name="nota_2">Nota 2 (0-10)</string>
+    <string name="nota_3">Nota 3 (0-10)</string>
+    <string name="nota_4">Nota 4 (0-10)</string>
+    <string name="nota_5">Nota 5 (0-10)</string>
+    <string name="ponderacion">Ponderación %</string>
+
+    <!-- Botones -->
+    <string name="calcular">Calcular Promedio</string>
+    <string name="volver">Volver al Menú</string>
+
+    <!-- Mensajes de Error -->
+    <string name="error_nombre_vacio">Ingrese el nombre del estudiante</string>
+    <string name="error_nota_vacia">Ingrese la nota</string>
+    <string name="error_ponderacion_vacia">Ingrese la ponderación</string>
+    <string name="error_nota_invalida">La nota debe estar entre 0 y 10</string>
+    <string name="error_ponderacion_invalida">La ponderación debe ser mayor a 0</string>
+    <string name="error_validacion_exitosa">Validación exitosa</string>
+
+    <!-- Resultados -->
+    <string name="resultado_titulo">Resultado del Promedio</string>
+    <string name="resultado_promedio">Promedio: %.2f</string>
+    <string name="resultado_aprobado">Estado: Aprobado </string>
+    <string name="resultado_reprobado">Estado: Reprobado </string>
+    <string name="resultado_detalle">Estudiante: %s\nPromedio: %.2f\nEstado: %s</string>
+
+    <!-- Notificación -->
+    <string name="notificacion_titulo">Resultado de Promedio</string>
+    <string name="notificacion_mensaje">%s - Promedio: %.2f (%s)</string>
 </resources>
