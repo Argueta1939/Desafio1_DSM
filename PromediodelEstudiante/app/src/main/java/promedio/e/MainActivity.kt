@@ -22,7 +22,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<MaterialButton>(R.id.btnEjercicio3).setOnClickListener {
-            // TODO: Conectar con CalculadoraActivity
+            val intent = Intent(this, CalculadoraActivity::class.java)
+            startActivity(intent)
         }
     }
 }
