@@ -16,6 +16,15 @@ class PromedioActivity : AppCompatActivity() {
 
     private lateinit var etNombre: TextInputEditText
     private lateinit var etNota1: TextInputEditText
+    private lateinit var etNota2: TextInputEditText
+    private lateinit var etNota3: TextInputEditText
+    private lateinit var etNota4: TextInputEditText
+    private lateinit var etNota5: TextInputEditText
+    private lateinit var etPond1: TextInputEditText
+    private lateinit var etPond2: TextInputEditText
+    private lateinit var etPond3: TextInputEditText
+    private lateinit var etPond4: TextInputEditText
+    private lateinit var etPond5: TextInputEditText
 
     private val CHANNEL_ID = "promedio_channel"
     private val NOTIFICATION_ID = 1001
@@ -24,9 +33,26 @@ class PromedioActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_promedio)
 
+        initViews()
+        setupButtons()
+        createNotificationChannel()
+    }
+
+    private fun initViews() {
         etNombre = findViewById(R.id.etNombre)
         etNota1 = findViewById(R.id.etNota1)
+        etNota2 = findViewById(R.id.etNota2)
+        etNota3 = findViewById(R.id.etNota3)
+        etNota4 = findViewById(R.id.etNota4)
+        etNota5 = findViewById(R.id.etNota5)
+        etPond1 = findViewById(R.id.etPonderacion1)
+        etPond2 = findViewById(R.id.etPonderacion2)
+        etPond3 = findViewById(R.id.etPonderacion3)
+        etPond4 = findViewById(R.id.etPonderacion4)
+        etPond5 = findViewById(R.id.etPonderacion5)
+    }
 
+    private fun setupButtons() {
         findViewById<MaterialButton>(R.id.btnCalcular).setOnClickListener {
             calcularPromedio()
         }
@@ -34,37 +60,87 @@ class PromedioActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnVolver).setOnClickListener {
             finish()
         }
-
-        createNotificationChannel()
     }
 
     private fun calcularPromedio() {
+        // Validar nombre
         val nombre = etNombre.text.toString().trim()
         if (nombre.isEmpty()) {
             etNombre.error = getString(R.string.error_nombre_vacio)
             return
         }
 
-        val nota1Str = etNota1.text.toString().trim()
-        if (nota1Str.isEmpty()) {
-            etNota1.error = getString(R.string.error_nota_vacia)
-            return
+        // Validar y obtener notas y ponderaciones
+        val notas = listOf(
+            etNota1 to etPond1,
+            etNota2 to etPond2,
+            etNota3 to etPond3,
+            etNota4 to etPond4,
+            etNota5 to etPond5
+        )
+
+        val notasValidas = mutableListOf<Pair<Double, Double>>()
+
+        for ((notaView, pondView) in notas) {
+            val notaStr = notaView.text.toString().trim()
+            val pondStr = pondView.text.toString().trim()
+
+            // Validar campos vacíos
+            if (notaStr.isEmpty()) {
+                notaView.error = getString(R.string.error_nota_vacia)
+                return
+            }
+            if (pondStr.isEmpty()) {
+                pondView.error = getString(R.string.error_ponderacion_vacia)
+                return
+            }
+
+            val nota = notaStr.toDoubleOrNull()
+            val ponderacion = pondStr.toDoubleOrNull()
+
+            // Validar valores
+            if (nota == null || nota < 0.0 || nota > 10.0) {
+                notaView.error = getString(R.string.error_nota_invalida)
+                return
+            }
+            if (ponderacion == null || ponderacion <= 0.0) {
+                pondView.error = getString(R.string.error_ponderacion_invalida)
+                return
+            }
+
+            notasValidas.add(nota to ponderacion)
         }
 
-        val nota1 = nota1Str.toDoubleOrNull()
-        if (nota1 == null || nota1 < 0.0 || nota1 > 10.0) {
-            etNota1.error = getString(R.string.error_nota_invalida)
-            return
-        }
-
-        val promedio = nota1
+        // Calcular promedio ponderado
+        val promedio = calcularPromedioPonderado(notasValidas)
         val estado = if (promedio >= 6.0) "Aprobado" else "Reprobado"
 
+        // Formatear con 2 decimales
         val df = DecimalFormat("#.##")
         val promedioFormateado = df.format(promedio)
 
+        // Mostrar resultado en AlertDialog
         mostrarResultado(nombre, promedio, promedioFormateado, estado)
+
+        // Enviar notificación
         enviarNotificacion(nombre, promedio, estado)
+    }
+
+    private fun calcularPromedioPonderado(notas: List<Pair<Double, Double>>): Double {
+        var sumaPonderada = 0.0
+        var sumaPonderaciones = 0.0
+
+        for ((nota, ponderacion) in notas) {
+            sumaPonderada += nota * (ponderacion / 100.0)
+            sumaPonderaciones += ponderacion
+        }
+
+        // Normalizar si la suma de ponderaciones no es 100%
+        return if (sumaPonderaciones != 100.0) {
+            (sumaPonderada / sumaPonderaciones) * 100.0
+        } else {
+            sumaPonderada
+        }
     }
 
     private fun mostrarResultado(nombre: String, promedio: Double, promedioStr: String, estado: String) {

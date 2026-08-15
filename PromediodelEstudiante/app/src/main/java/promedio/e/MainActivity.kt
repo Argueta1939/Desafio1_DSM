@@ -12,7 +12,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         findViewById<MaterialButton>(R.id.btnEjercicio1).setOnClickListener {
-            // TODO: Conectar con PromedioActivity
+            val intent = Intent(this, PromedioActivity::class.java)
+            startActivity(intent)
         }
 
         findViewById<MaterialButton>(R.id.btnEjercicio2).setOnClickListener {
